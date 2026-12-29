@@ -1,5 +1,6 @@
 .local/
 .wrangler/
+_site/
 wrangler.local.jsonc
 .dev.vars*
 .env*
