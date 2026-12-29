@@ -6,7 +6,7 @@ Install Node.js 24. From the repository root, run the following commands.
 
 ```sh
 npm ci
-npx --no-install wrangler dev --local
+npm run dev
 ```
 
 Open [localhost:8787](http://localhost:8787). Wrangler builds and serves the site locally without Cloudflare credentials.
@@ -18,7 +18,8 @@ Edit pages in [src](src) and the shared layout in [src/_includes](src/_includes)
 Check the Worker configuration with a dry run.
 
 ```sh
-npx --no-install wrangler deploy --dry-run
+npm run build
+npx --no-install wrangler deploy --dry-run --env=""
 ```
 
 GitHub also checks the pull request title when you open or edit a pull request.
