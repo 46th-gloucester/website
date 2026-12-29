@@ -1,0 +1,22 @@
+name: Dependabot Auto-Merge
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  enable-auto-merge:
+    uses: 46th-gloucester/.github/.github/workflows/dependabot-auto-merge.yml@7967c3810326d9e112796095bcf24cee63fcf7bc
+    with:
+      client-id: ${{ vars.MERGE_CLIENT_ID }}
+    secrets:
+      private-key: ${{ secrets.MERGE_PRIVATE_KEY }}
