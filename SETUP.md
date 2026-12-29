@@ -13,10 +13,9 @@ Open [localhost:8787](http://localhost:8787). Wrangler serves the files in [publ
 
 ## Tests
 
-Install [actionlint](https://github.com/rhysd/actionlint/releases) and run the same checks as GitHub Actions.
+Check the Worker configuration with a dry run.
 
 ```sh
-actionlint
 npx --no-install wrangler deploy --dry-run
 ```
 

@@ -5,10 +5,9 @@ on:
     types: [opened, reopened, edited, synchronize]
 
 permissions:
-  contents: read
   pull-requests: read
 
 jobs:
   lint:
     name: Lint
-    uses: 46th-gloucester/.github/.github/workflows/lint.yml@bd1496a91302d51e0f5e97f5f5de50a3d217da07
+    uses: 46th-gloucester/.github/.github/workflows/lint.yml@0b8ef7f9fcbcff5c91d2875fa5978d814c644c73
