@@ -1,0 +1,14 @@
+name: Lint
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  lint:
+    name: Lint
+    uses: 46th-gloucester/.github/.github/workflows/lint.yml@298ead0a0ac3505c15aaf8412cbb4b9fb88ab2b4
