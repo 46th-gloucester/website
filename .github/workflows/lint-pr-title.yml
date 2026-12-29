@@ -9,9 +9,5 @@ permissions:
 
 jobs:
   title:
-    name: Lint Pull Request Title
-    runs-on: ubuntu-latest
-    steps:
-      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+    name: Website
+    uses: 46th-gloucester/.github/.github/workflows/lint-pr-title.yml@effa56eb397d05107e89d833797110016b6fbc4d
