@@ -1,9 +1,11 @@
-# 46th Gloucester Scout Group
+# 46th Gloucester Scout Group Website
+The website helps families find a section, join the group and get in touch with volunteers.
 
-Public website for 46th Gloucester Scout Group.
+See the [setup guide](SETUP.md) to work on the website locally.
 
-## Contributing
+## Contributions
+Contributions are welcome! Read the [contributing guide](CONTRIBUTING.md) to get started.
 
-Open a pull request against `main` for each independent change. Use a [Conventional Commits](https://www.conventionalcommits.org/) title such as `fix: correct the Cubs meeting time`.
-
-Only include photographs and other materials cleared for publication. Keep private records, credentials and local previews out of the repository.
+## License
+The source code and documentation are licensed under the [MIT License](LICENSE).
+Photographs, Scouts branding and third-party assets retain their respective rights and licences.
