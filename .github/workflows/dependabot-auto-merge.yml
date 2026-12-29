@@ -1,4 +1,4 @@
-name: Dependabot Auto-Merge
+name: CI
 
 on:
   pull_request:
@@ -14,8 +14,9 @@ permissions:
   pull-requests: read
 
 jobs:
-  enable-auto-merge:
-    uses: 46th-gloucester/.github/.github/workflows/dependabot-auto-merge.yml@7967c3810326d9e112796095bcf24cee63fcf7bc
+  dependabot:
+    name: Dependabot
+    uses: 46th-gloucester/.github/.github/workflows/dependabot-auto-merge.yml@e8b72bd83588c6510941041698a4e31822552bc2
     with:
       client-id: ${{ vars.MERGE_CLIENT_ID }}
     secrets:
