@@ -51,7 +51,7 @@ a:hover {
   clip-path: inset(50%);
 }
 
-.wrap, main {
+.wrap {
   width: min(87%, 1420px);
   margin-inline: auto;
 }
@@ -103,38 +103,93 @@ nav a {
   padding-block: 10px;
 }
 
-.join {
+.join, .actions a {
   padding: 12px 23px;
   border-radius: 9px;
+}
+
+.join, .hero {
   color: white;
   background: var(--purple);
 }
 
-.join:hover {
+main:has(.hero:only-child) {
+  display: grid;
+  flex: 1;
+}
+
+.hero {
+  display: grid;
+  align-items: center;
+  --focus: 3px solid white;
+  text-align: center;
+}
+
+.hero .wrap {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 4vw, 6rem);
+  font-weight: 1000;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.hero p {
+  max-width: 48ch;
+  margin: 24px auto 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  text-wrap: balance;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 16px;
+  max-width: 28rem;
+  margin: 32px auto 0;
+}
+
+.actions a {
+  padding-inline: 12px;
+  border: 2px solid;
+  font-weight: 900;
+}
+
+.actions a:first-child {
+  background: white;
+  border-color: white;
+  color: var(--purple);
+}
+
+.join:hover, .actions a:hover {
   color: var(--ink);
   background: #53e3cb;
+  border-color: transparent;
   text-decoration: none;
 }
 
-main {
-  margin-block: 32px 64px;
+.hero > img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 3 / 2;
 }
 
-h1 {
-  margin: 0;
-  color: var(--purple);
-  font-size: 2rem;
-  font-weight: 1000;
-  line-height: 1.2;
-}
+@media (min-width: 60rem) {
+  .hero:has(> img) {
+    grid-template-columns: 1fr 1fr;
+  }
 
-p {
-  margin: 10px 0;
+  .hero > img {
+    height: 100%;
+  }
 }
 
 footer {
   container-type: inline-size;
-  margin-top: auto;
   color: white;
   background: #32105a;
   --focus: 3px solid white;

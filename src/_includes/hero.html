@@ -1,0 +1,16 @@
+<div class="hero">
+  <div class="wrap">
+    <h1>{{ heading | default: title | escape }}</h1>
+    <p>{{ description | escape }}</p>
+    {% if actions %}
+      <div class="actions">
+        {% for action in actions %}
+          <a href="{{ links[action.link] | escape }}">{{ action.label | escape }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if photo %}
+    <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}">
+  {% endif %}
+</div>
