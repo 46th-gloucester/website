@@ -184,7 +184,7 @@ nav a {
   text-decoration: none;
 }
 
-.hero > img, .hero > svg {
+.hero picture img, .hero > svg {
   display: none;
 }
 
@@ -247,7 +247,7 @@ nav a {
     object-position: left;
   }
 
-  .hero > img, .hero > svg {
+  .hero picture img, .hero > svg {
     display: block;
     position: absolute;
     inset: 0 0 0 auto;
@@ -255,7 +255,7 @@ nav a {
     z-index: -1;
   }
 
-  .hero > img {
+  .hero picture img {
     width: 55%;
     object-fit: cover;
   }
@@ -266,15 +266,15 @@ nav a {
     pointer-events: none;
   }
 
-  .hero:has(> img) {
+  .hero:has(> picture) {
     text-align: left;
   }
 
-  .hero:has(> img) .wrap {
+  .hero:has(> picture) .wrap {
     min-height: min(30vw, 540px);
   }
 
-  .hero:has(> img) .wrap > * {
+  .hero:has(> picture) .wrap > * {
     max-width: var(--copy-width, 45%);
     margin-inline: 0;
     justify-content: start;
@@ -284,7 +284,7 @@ nav a {
     --copy-width: 40%;
   }
 
-  .home > img {
+  .home picture img {
     width: 62%;
   }
 
@@ -309,15 +309,15 @@ nav a {
     max-width: 450px;
   }
 
-  .home:has(> img) h1 {
+  .home:has(> picture) h1 {
     width: fit-content;
   }
 
-  .home:has(> img) .wrap p {
+  .home:has(> picture) .wrap p {
     max-width: min(32vw, 475px);
   }
 
-  .home:has(> img) .actions {
+  .home:has(> picture) .actions {
     width: min(34vw, 450px);
   }
 }

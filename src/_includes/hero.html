@@ -19,7 +19,10 @@
     {% endif %}
   </div>
   {% if photo %}
-    <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}">
+    <picture>
+      <source media="(width <= 47.5rem)" srcset="/assets/blank.svg">
+      <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}">
+    </picture>
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
       <path fill="var(--purple)" d="M0 0H475 Q411 500 475 1000H0Z"/>
     </svg>
