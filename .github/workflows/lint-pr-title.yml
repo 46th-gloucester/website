@@ -9,5 +9,5 @@ permissions:
 
 jobs:
   title:
-    name: Website
-    uses: 46th-gloucester/.github/.github/workflows/lint-pr-title.yml@effa56eb397d05107e89d833797110016b6fbc4d
+    name: Checks
+    uses: 46th-gloucester/.github/.github/workflows/lint-pr-title.yml@effa56eb397d05107e89d833797110016b6fbc4d # v1.0.0

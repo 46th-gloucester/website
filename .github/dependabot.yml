@@ -20,6 +20,8 @@ updates:
       time: "05:00"
     cooldown:
       default-days: 7
+      exclude:
+        - "46th-gloucester/*"
     groups:
       github-actions:
         patterns:
