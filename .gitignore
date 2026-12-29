@@ -1,5 +1,6 @@
 .local/
 .wrangler/
+wrangler.local.jsonc
 .dev.vars*
 .env*
 !.env.example
@@ -8,4 +9,5 @@ node_modules/
 *.pem
 *.key
 google-service-account*.json
+google-oauth-client*.json
 client_secret*.json
