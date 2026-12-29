@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  CLOUDFLARE_ENV: ""
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -19,6 +22,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
+      - run: npm run build
       - run: npx --no-install wrangler deploy --dry-run
 
   deploy:
@@ -35,6 +39,7 @@ jobs:
       - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         with:
           cache: false
+      - run: npm run build
       - name: Publish only the current main commit
         uses: 46th-gloucester/.github/actions/deploy-cloudflare@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         env:
