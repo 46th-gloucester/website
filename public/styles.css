@@ -1,0 +1,53 @@
+@font-face {
+  font-family: "Nunito Sans";
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/assets/nunito-sans.woff2") format("woff2");
+}
+
+:root {
+  --purple: #621ab0;
+  --ink: #23193a;
+  --focus: 3px solid #2575c4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font: 600 1.0625rem/1.5 "Nunito Sans", Arial, sans-serif;
+}
+
+:focus-visible {
+  outline: var(--focus);
+  outline-offset: 3px;
+}
+
+main {
+  max-width: 800px;
+  margin: 32px auto 64px;
+  padding: 0 24px;
+}
+
+.group-logo {
+  display: block;
+  width: min(100%, 195px);
+  height: auto;
+  margin: 0 0 16px -16px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--purple);
+  font-size: 2rem;
+  font-weight: 1000;
+  line-height: 1.2;
+}
+
+p {
+  margin: 10px 0;
+}
