@@ -1,6 +1,14 @@
-<div class="hero">
+<div class="hero{% if headline %} home{% endif %}">
   <div class="wrap">
-    <h1>{{ heading | default: title | escape }}</h1>
+    <h1>
+      {% if wordmark %}
+        <img src="{{ wordmark | escape }}" alt="{{ title | escape }}">
+      {% elsif headline %}
+        {{ headline }}
+      {% else %}
+        {{ title | escape }}
+      {% endif %}
+    </h1>
     <p>{{ description | escape }}</p>
     {% if actions %}
       <div class="actions">
@@ -12,5 +20,8 @@
   </div>
   {% if photo %}
     <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--purple)" d="M0 0H475 Q411 500 475 1000H0Z"/>
+    </svg>
   {% endif %}
 </div>

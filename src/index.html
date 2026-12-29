@@ -2,11 +2,13 @@
 layout: layout.html
 title: Scouting for ages 4 to 18 in Gloucester
 description: Camp under the stars, paddle a canoe and make friends along the way. Scouting for ages 4 to 18 in Gloucester.
-heading: Adventure starts here.
 actions:
   - label: Join our waiting list
     link: join
   - label: Volunteer with us
     link: volunteer
 ---
+{% capture headline %}
+  Adventure<br>starts <span>here.<svg viewBox="0 0 200 20" aria-hidden="true"><path fill="currentColor" d="M0 13Q95 -6 199 8L184 9L193 12Q120 7 17 19L21 16L5 17Z"/></svg></span>
+{% endcapture %}
 {% include "hero.html" %}
