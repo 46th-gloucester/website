@@ -45,16 +45,8 @@ jobs:
           node-version: "24"
       - run: npm ci
       - name: Publish only the current main commit
+        uses: 46th-gloucester/.github/actions/deploy-cloudflare@586c260d064021bd1e955fc25bcf07bdea423b8e
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
-          : "${CLOUDFLARE_API_TOKEN:?Missing Cloudflare deployment token}"
-          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
-          if [ "$head" != "$GITHUB_SHA" ]; then
-            echo "A newer commit is on main. Skipping this deployment."
-            exit 0
-          fi
-          npx --no-install wrangler deploy
