@@ -8,12 +8,52 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/navigation.js" defer></script>
 </head>
-<body>
-  <main>
-    <img class="group-logo" src="/assets/46th-gloucester-purple.png" width="2598" height="1181" alt="">
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a href="/"><img class="group-logo" src="/assets/46th-gloucester-purple.png" width="2598" height="1181" alt="46th Gloucester Scouts home"></a>
+      <button hidden aria-expanded="false" aria-controls="navigation">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 4h16M2 10h16M2 16h16"/>
+          <path d="m4 4 12 12M16 4 4 16"/>
+        </svg>
+        Menu
+      </button>
+      <nav id="navigation">
+        <a href="https://46thgloucesterscoutgroup.org.uk/sections/59-2/">Volunteer</a>
+        <a href="https://46thgloucesterscoutgroup.org.uk/contact-us/">Contact</a>
+        <a class="join" href="https://my.scoutworks.app/waiting-list/46th-gloucester-scout-group">Join us</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
     <h1>46th Gloucester Scout Group</h1>
     <p>This is a preview of our new website.</p>
   </main>
+  <footer>
+    <div class="wrap">
+      <a href="#top"><img class="group-logo" src="/assets/46th-gloucester-white.png" width="2598" height="1181" alt="46th Gloucester Scouts, back to top"></a>
+      <div>
+        <h2>Explore</h2>
+        <a href="https://46thgloucesterscoutgroup.org.uk/gloster-gladiators/">Gloster Gladiators</a>
+        <a href="https://46thgloucesterscoutgroup.org.uk/history-of-the-46th-gloucester-scout-group/">History</a>
+      </div>
+      <div>
+        <h2>For members</h2>
+        <a href="https://my.scoutworks.app/">Scoutworks</a>
+        <a href="https://volunteers.46thgloucester.org.uk/">Volunteer Hub</a>
+        <a href="https://46thgloucesterscoutgroup.org.uk/kit-lists-and-tips/">Kit lists</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.scouts.org.uk/volunteers/staying-safe-and-safeguarding/reporting-a-concern-to-safeguarding/">Safeguarding</a>
+        <a href="https://46thgloucesterscoutgroup.org.uk/privacy-policy/">Privacy</a>
+        <a href="https://www.facebook.com/groups/49240021665/">Facebook</a>
+        <a href="https://www.youtube.com/@46thglos">YouTube</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
