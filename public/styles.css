@@ -133,6 +133,7 @@ p {
 }
 
 footer {
+  container-type: inline-size;
   margin-top: auto;
   color: white;
   background: #32105a;
@@ -181,9 +182,11 @@ footer div > div a {
     flex-direction: column;
     align-items: stretch;
     text-align: center;
-    gap: 4px;
+    gap: 8px;
   }
+}
 
+@container (max-width: 48rem) {
   footer .wrap {
     grid-template-columns: 1fr 1fr;
     gap: 24px 16px;
@@ -197,5 +200,11 @@ footer div > div a {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 16px;
+  }
+}
+
+@container (width < 20rem) {
+  footer .wrap, .footer-links {
+    grid-template-columns: 1fr;
   }
 }
