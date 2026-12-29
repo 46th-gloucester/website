@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: 46th-gloucester/.github/actions/setup-node@b1cc05aeab490c79dcec23a72d013f3317e980ac
+      - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
       - run: npx --no-install wrangler deploy --dry-run
 
   deploy:
@@ -32,11 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: 46th-gloucester/.github/actions/setup-node@b1cc05aeab490c79dcec23a72d013f3317e980ac
+      - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         with:
           cache: false
       - name: Publish only the current main commit
-        uses: 46th-gloucester/.github/actions/deploy-cloudflare@586c260d064021bd1e955fc25bcf07bdea423b8e
+        uses: 46th-gloucester/.github/actions/deploy-cloudflare@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

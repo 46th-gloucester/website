@@ -10,4 +10,4 @@ permissions:
 jobs:
   lint:
     name: Lint
-    uses: 46th-gloucester/.github/.github/workflows/lint.yml@af7cc4f89a42e3155793351f93bbb5b8d962b6b6
+    uses: 46th-gloucester/.github/.github/workflows/lint.yml@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
