@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "eleventy"
+    "build": "eleventy",
+    "dev": "wrangler dev --local --env development"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.2.0",
