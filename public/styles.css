@@ -298,23 +298,32 @@ nav a {
   }
 
   .home h1 {
-    font-size: clamp(2.5rem, 6.25vw, 6.125rem);
+    font-size: min(7.8vw, 6.125rem);
+  }
+
+  .home:not(:has(> picture)) br {
+    display: none;
   }
 
   .home p {
-    margin-block: 30px 32px;
+    max-width: 54ch;
+    margin-block: 2.5rem 32px;
+    text-wrap: balance;
   }
 
-  .home p, .home .actions {
+  .home .actions {
     max-width: 450px;
   }
 
   .home:has(> picture) h1 {
     width: fit-content;
+    font-size: clamp(2.5rem, 6.25vw, 6.125rem);
   }
 
   .home:has(> picture) .wrap p {
     max-width: min(32vw, 475px);
+    margin-top: 30px;
+    text-wrap: wrap;
   }
 
   .home:has(> picture) .actions {
@@ -323,7 +332,7 @@ nav a {
 }
 
 @media (47.5rem < width <= 62rem) {
-  .home h1 {
+  .home:has(> picture) h1 {
     font-size: max(2.5rem, 6vw);
   }
 }
