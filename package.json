@@ -2,7 +2,11 @@
   "name": "46th-gloucester-website",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "eleventy"
+  },
   "devDependencies": {
+    "@11ty/eleventy": "3.2.0",
     "wrangler": "4.177.0"
   }
 }

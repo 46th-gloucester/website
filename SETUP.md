@@ -9,7 +9,9 @@ npm ci
 npx --no-install wrangler dev --local
 ```
 
-Open [localhost:8787](http://localhost:8787). Wrangler serves the files in [public](public) without Cloudflare credentials.
+Open [localhost:8787](http://localhost:8787). Wrangler builds and serves the site locally without Cloudflare credentials.
+
+Edit pages in [src](src) and the shared layout in [src/_includes](src/_includes). Eleventy copies [public](public) into the generated site unchanged. Run `npm run build` to generate `_site` without starting Wrangler.
 
 ## Tests
 
