@@ -1,0 +1,11 @@
+.local/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+node_modules/
+*.log
+*.pem
+*.key
+google-service-account*.json
+client_secret*.json
