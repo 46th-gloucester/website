@@ -1,0 +1,13 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  lint:
+    name: Lint
+    uses: 46th-gloucester/.github/.github/workflows/lint.yml@af7cc4f89a42e3155793351f93bbb5b8d962b6b6
