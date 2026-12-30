@@ -13,7 +13,7 @@ actions:
 {% endcapture %}
 {% include "hero.html" %}
 {% include "sections.html" %}
-<div class="band" id="band">
+<div class="shaded" id="band">
   <section class="wrap feature">
     <h2>The Gloster Gladiators</h2>
     {% if bandPhoto %}
@@ -25,5 +25,17 @@ actions:
       <p>Our Scout marching band performs at parades, festivals and special events throughout the year. Members aged 8 and over can learn to play an instrument, march and perform together.</p>
       <a class="button" href="{{ links.band | escape }}">Meet the band</a>
     </div>
+  </section>
+</div>
+<section class="wrap feature" id="volunteer">
+  <h2>Could you lend a hand?</h2>
+  <p>Whether you can help once in a while or every week, there’s a place for you. Join us today and help make adventures happen.</p>
+  <a class="button" href="{{ links.volunteer | escape }}">Volunteer with us</a>
+</section>
+<div class="shaded" id="history">
+  <section class="wrap feature">
+    <h2>Scouting since 1953</h2>
+    <p>Our first meeting took place at Christchurch Hall in 1953. Since then, we’ve grown from seven members to five sections and our own marching band.</p>
+    <a class="button" href="{{ links.history | escape }}">Explore our history</a>
   </section>
 </div>
