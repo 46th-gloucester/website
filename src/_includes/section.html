@@ -1,0 +1,26 @@
+---
+layout: layout.html
+actions:
+  - label: Join our waiting list
+    link: join
+---
+{% assign section = sections | where: "name", title | first %}
+{% assign wordmark = title | slugify | prepend: "/assets/" | append: ".svg" %}
+{% assign ages = section.ages | prepend: "Ages " %}
+{% include "hero.html", description: ages %}
+<div class="wrap section-details">
+  <section>
+    {{ content }}
+    <a href="{{ links.contact | escape }}">Contact the {{ title | escape }} team</a>
+  </section>
+  <section class="meetings shaded">
+    <h2>Weekly meetings</h2>
+    <dl>
+      <dt>When</dt><dd>{{ section.day | escape }}, {{ section.time | escape }}</dd>
+      <dt>Where</dt><dd>Gloucester city centre</dd>
+      <dt>Subs</dt><dd>£12.50 a month</dd>
+      <dt>Uniform</dt><dd>{{ uniform | escape }}</dd>
+    </dl>
+  </section>
+</div>
+{% include "sections.html", currentSection: title %}
