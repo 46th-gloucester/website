@@ -364,6 +364,29 @@ nav a {
   }
 }
 
+.captioned-image {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.captioned-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.caption {
+  align-self: start;
+  margin: -1.5rem 5% 0;
+  padding: 3px 9px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 2px 7px #23193a26;
+  font-weight: 900;
+  rotate: -3deg;
+}
+
 .sections {
   padding-block: clamp(40px, 4vw, 64px);
 }
@@ -429,19 +452,12 @@ nav a {
   object-fit: contain;
 }
 
-.section-logo span {
-  align-self: start;
+.section-grid .caption {
   margin: 8px -4px -12px;
-  padding: 3px 9px;
-  background: white;
-  color: var(--ink);
-  box-shadow: 0 2px 7px #23193a26;
   font-size: 0.9375rem;
-  font-weight: 900;
-  rotate: -3deg;
 }
 
-.section-grid a:nth-child(even) .section-logo span {
+.section-grid a:nth-child(even) .caption {
   rotate: 3deg;
 }
 
@@ -476,7 +492,7 @@ nav a {
     padding: 12px 6% 0;
   }
 
-  .section-logo span {
+  .section-grid .caption {
     font-size: 0.875rem;
     padding: 3px 5px;
   }
@@ -495,7 +511,7 @@ nav a {
     transition: scale 350ms ease-out;
   }
 
-  .section-logo span {
+  .section-grid .caption {
     transition: translate 220ms ease-out;
   }
 
@@ -503,7 +519,7 @@ nav a {
     scale: 1.05;
   }
 
-  .section-grid a:is(:hover, :focus-visible) .section-logo span {
+  .section-grid a:is(:hover, :focus-visible) .caption {
     translate: 0 -5px;
   }
 }
