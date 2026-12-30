@@ -528,7 +528,7 @@ nav a {
 }
 
 .feature-photo:focus-visible {
-  outline-offset: 8px;
+  outline-offset: min(0.5rem, 3vw);
 }
 
 @media (width > 53.125rem) {
