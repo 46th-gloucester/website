@@ -328,6 +328,10 @@ nav a {
     max-width: 450px;
   }
 
+  .home:has(> picture) .wrap {
+    width: min(87%, 88.75rem);
+  }
+
   .home:has(> picture) h1 {
     width: fit-content;
     font-size: clamp(2.5rem, 0.5rem + 5.5vw, 6.125rem);
@@ -345,6 +349,10 @@ nav a {
 }
 
 @media (forced-colors: active) {
+  .join:hover, .actions a:hover {
+    text-decoration: underline;
+  }
+
   .hero > svg path {
     fill: Canvas;
   }
