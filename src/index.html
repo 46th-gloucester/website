@@ -1,6 +1,14 @@
 ---
 layout: layout.html
-title: Website preview
+title: Scouting for ages 4 to 18
+description: At 46th Gloucester Scouts, young people aged 4 to 18 make friends, try new things and gain skills for life.
+actions:
+  - label: Join our waiting list
+    link: join
+  - label: Volunteer with us
+    link: volunteer
 ---
-<h1>46th Gloucester Scout Group</h1>
-<p>This is a preview of our new website.</p>
+{% capture headline %}
+  Adventure <br>starts <span>here.<svg viewBox="0 0 200 20" aria-hidden="true"><path fill="currentColor" d="M0 13Q95 -6 199 8L184 9L193 12Q120 7 17 19L21 16L5 17Z"/></svg></span>
+{% endcapture %}
+{% include "hero.html" %}

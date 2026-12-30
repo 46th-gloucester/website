@@ -1,0 +1,30 @@
+<div class="hero{% if headline %} home{% endif %}">
+  <div class="wrap">
+    <h1>
+      {% if wordmark %}
+        <img src="{{ wordmark | escape }}" alt="{{ title | escape }}">
+      {% elsif headline %}
+        {{ headline }}
+      {% else %}
+        {{ title | escape }}
+      {% endif %}
+    </h1>
+    <p>{{ description | escape }}</p>
+    {% if actions %}
+      <div class="actions">
+        {% for action in actions %}
+          <a href="{{ links[action.link] | escape }}">{{ action.label | escape }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if photo %}
+    <picture>
+      <source media="(width <= 47.5rem)" srcset="/assets/blank.svg">
+      <img src="{{ photo.src | escape }}" alt="{{ photo.alt | escape }}">
+    </picture>
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="var(--purple)" d="M0 0H475 Q411 500 475 1000H0Z"/>
+    </svg>
+  {% endif %}
+</div>
