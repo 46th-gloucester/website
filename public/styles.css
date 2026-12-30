@@ -329,7 +329,7 @@ nav a {
   }
 
   .home:has(> picture) .wrap {
-    width: min(87%, 88.75rem);
+    width: min(87%, max(1420px, 88.75rem));
   }
 
   .home:has(> picture) h1 {
