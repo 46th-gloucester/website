@@ -3,6 +3,7 @@ import Eleventy from "@11ty/eleventy";
 import { minifySync } from "@swc/html";
 import { transformSync } from "esbuild";
 
+process.chdir(import.meta.dirname);
 rmSync("_site", { recursive: true, force: true });
 await new Eleventy().write();
 
@@ -24,7 +25,7 @@ for (const file of globSync("_site/**/*.{html,css,js}")) {
     writeFileSync(file, code);
   } else {
     const loader = file.endsWith(".css") ? "css" : "js";
-    const { code } = transformSync(source, { loader, minify: true, sourcefile: file });
+    const { code } = transformSync(source, { loader, minify: true, sourcefile: file, logLevel: "warning" });
     writeFileSync(file, code);
   }
 }
