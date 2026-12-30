@@ -6,7 +6,7 @@
         {% assign slug = section.name | slugify %}
         <a class="{{ slug }}" href="{{ section.url | escape }}">
           <span class="section-logo">
-            <img src="/assets/{{ slug }}.png" alt="{{ section.name | escape }}">
+            <img src="/assets/{{ slug }}.svg" alt="{{ section.name | escape }}">
             <span>Ages {{ section.ages | escape }}</span>
           </span>
           <span><strong>{{ section.day | escape }}</strong> {{ section.time | escape }}</span>
