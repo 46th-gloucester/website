@@ -13,3 +13,17 @@ actions:
 {% endcapture %}
 {% include "hero.html" %}
 {% include "sections.html" %}
+<div class="band" id="band">
+  <section class="wrap feature">
+    <h2>The Gloster Gladiators</h2>
+    {% if bandPhoto %}
+      <a class="feature-photo" href="{{ links.band | escape }}" aria-label="Meet the Gloster Gladiators">
+        {% render "captioned-image.html", src: bandPhoto.src, width: bandPhoto.width, height: bandPhoto.height, alt: bandPhoto.alt, caption: bandPhoto.caption %}
+      </a>
+    {% endif %}
+    <div>
+      <p>Our Scout marching band performs at parades, festivals and special events throughout the year. Members aged 8 and over can learn to play an instrument, march and perform together.</p>
+      <a class="button" href="{{ links.band | escape }}">Meet the band</a>
+    </div>
+  </section>
+</div>

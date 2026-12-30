@@ -112,15 +112,17 @@ nav a {
   padding-block: 10px;
 }
 
-.join, .actions a {
+.button, .actions a {
   border-radius: 9px;
 }
 
-.join {
+.button {
+  display: inline-block;
   padding: 12px 23px;
+  font-weight: 850;
 }
 
-.join, .hero {
+.button, .hero {
   color: white;
   background: var(--purple);
 }
@@ -186,7 +188,7 @@ nav a {
   color: var(--purple);
 }
 
-.join:hover, .actions a:hover {
+.button:hover, .actions a:hover {
   color: var(--ink);
   background: #53e3cb;
   border-color: transparent;
@@ -349,7 +351,7 @@ nav a {
 }
 
 @media (forced-colors: active) {
-  .join:hover, .actions a:hover {
+  .button:hover, .actions a:hover {
     text-decoration: underline;
   }
 
@@ -392,7 +394,7 @@ nav a {
   padding-block: clamp(40px, 4vw, 64px);
 }
 
-.sections h2 {
+.sections h2, .feature h2 {
   margin: 0 0 32px;
   color: var(--purple);
   font-size: clamp(2rem, 1rem + 2.4vw, 3.375rem);
@@ -414,7 +416,7 @@ nav a {
   font-size: 1rem;
 }
 
-.section-grid a:hover {
+.section-grid a:hover, .feature-photo:hover {
   text-decoration: none;
 }
 
@@ -503,24 +505,68 @@ nav a {
   }
 }
 
+.band {
+  background: #f4edff;
+}
+
+.feature {
+  padding-block: clamp(40px, 5vw, 80px);
+  text-align: center;
+}
+
+.feature p {
+  max-width: 60ch;
+  margin: 0 auto 24px;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  text-wrap: pretty;
+}
+
+.feature-photo {
+  display: block;
+  margin-bottom: 32px;
+}
+
+@media (width > 53.125rem) {
+  .feature:has(.feature-photo) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 7%;
+    text-align: left;
+  }
+
+  .feature:has(.feature-photo) h2 {
+    align-self: end;
+    text-align: left;
+  }
+
+  .feature-photo {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .section-grid a:focus-visible {
     outline-offset: clamp(8px, 1.2vw, 12px);
   }
 
-  .section-logo {
+  .section-logo, .feature-photo {
+    scale: 1;
     transition: scale 350ms ease-out;
   }
 
-  .section-grid .caption {
+  a .caption {
+    translate: 0;
     transition: translate 220ms ease-out;
   }
 
-  .section-grid a:is(:hover, :focus-visible) .section-logo {
+  .section-grid a:is(:hover, :focus-visible) .section-logo,
+  .feature-photo:is(:hover, :focus-visible) {
     scale: 1.05;
   }
 
-  .section-grid a:is(:hover, :focus-visible) .caption {
+  a:is(:hover, :focus-visible) .caption {
     translate: 0 -5px;
   }
 }
