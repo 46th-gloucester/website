@@ -390,10 +390,6 @@ nav a {
   font-size: 1rem;
 }
 
-.section-grid a:is(:hover, :focus-visible) {
-  color: #006c68;
-}
-
 .section-grid a:hover {
   text-decoration: none;
 }
