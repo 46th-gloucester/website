@@ -23,9 +23,9 @@ actions:
     </dl>
   </section>
 </div>
-{% if photos.size == 3 %}
+{% if photos.size >= 3 %}
   <div class="wrap section-photos">
-    {% for photo in photos %}
+    {% for photo in photos limit: 3 %}
       {% render "captioned-image.html", src: photo.src, width: photo.width, height: photo.height, alt: photo.alt, caption: photo.caption %}
     {% endfor %}
   </div>
