@@ -405,12 +405,13 @@ nav a {
   flex-direction: column;
   aspect-ratio: 1;
   background: var(--purple);
+  color: white;
   border-radius: 16px;
   padding: 1rem 8% 0;
   margin-bottom: 24px;
 }
 
-.squirrels .section-logo { background: #ed3f23; }
+.squirrels .section-logo { background: #ed3f23; color: black; }
 .beavers .section-logo { background: #006ddf; }
 .cubs .section-logo { background: #205b41; }
 .scouts .section-logo { background: #088486; }
