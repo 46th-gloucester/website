@@ -17,7 +17,7 @@ actions:
   <section class="wrap feature">
     <h2>The Gloster Gladiators</h2>
     {% if bandPhoto %}
-      <a class="feature-photo" href="{{ links.band | escape }}" aria-label="Meet the Gloster Gladiators">
+      <a class="feature-photo" href="{{ links.band | escape }}" aria-label="{{ bandPhoto.caption | escape }}: Meet the band">
         {% render "captioned-image.html", src: bandPhoto.src, width: bandPhoto.width, height: bandPhoto.height, alt: bandPhoto.alt, caption: bandPhoto.caption %}
       </a>
     {% endif %}
