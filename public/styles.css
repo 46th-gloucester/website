@@ -403,12 +403,11 @@ nav a {
 .section-logo {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  aspect-ratio: 1;
   background: var(--purple);
   border-radius: 16px;
   padding: 1rem 8% 0;
   margin-bottom: 24px;
-  min-height: 8rem;
 }
 
 .squirrels .section-logo { background: #ed3f23; }
@@ -418,8 +417,10 @@ nav a {
 .explorers .section-logo { background: #003982; }
 
 .section-logo img {
+  margin-block: auto;
   width: 100%;
-  height: 3.5rem;
+  height: 24%;
+  min-height: 3.5rem;
   object-fit: contain;
 }
 
@@ -443,6 +444,10 @@ nav a {
   .section-grid a {
     flex: 1;
   }
+
+  .section-logo {
+    aspect-ratio: 4 / 5;
+  }
 }
 
 @media (42.5rem < width <= 62.5rem) {
@@ -462,7 +467,7 @@ nav a {
 
   .section-logo {
     margin-bottom: 8px;
-    min-height: 6rem;
+    aspect-ratio: 1.45;
     padding: 12px 6% 0;
   }
 
@@ -472,7 +477,29 @@ nav a {
   }
 
   .section-logo img {
-    height: 2.5rem;
+    min-height: 2.5rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section-grid a:focus-visible {
+    outline-offset: 12px;
+  }
+
+  .section-logo {
+    transition: scale 350ms ease-out;
+  }
+
+  .section-logo span {
+    transition: translate 220ms ease-out;
+  }
+
+  .section-grid a:is(:hover, :focus-visible) .section-logo {
+    scale: 1.05;
+  }
+
+  .section-grid a:is(:hover, :focus-visible) .section-logo span {
+    translate: 0 -5px;
   }
 }
 
