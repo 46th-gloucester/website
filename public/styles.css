@@ -377,6 +377,7 @@ nav a {
   height: auto;
   aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
   border-radius: 16px;
+  background: #621ab012;
 }
 
 .caption {
