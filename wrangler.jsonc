@@ -9,7 +9,7 @@
   "env": {
     "development": {
       "build": {
-        "command": "npm run build",
+        "command": "npx --no-install eleventy",
         "watch_dir": ["src", "public", "eleventy.config.js"]
       }
     }

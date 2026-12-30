@@ -11,7 +11,7 @@ npm run dev
 
 Open [localhost:8787](http://localhost:8787). Wrangler builds and serves the site locally without Cloudflare credentials.
 
-Edit pages in [src](src) and the shared layout in [src/_includes](src/_includes). Eleventy copies [public](public) into the generated site unchanged. Run `npm run build` to generate `_site` without starting Wrangler.
+Edit pages in [src](src), shared layouts in [src/_includes](src/_includes) and styles, scripts and static assets in [public](public). Local development keeps assets readable. Run `npm run build` to regenerate `_site` with minified HTML, CSS and JavaScript.
 
 ## Tests
 
