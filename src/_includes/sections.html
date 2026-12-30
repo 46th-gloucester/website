@@ -1,0 +1,17 @@
+<section class="wrap sections">
+  <h2>{% if currentSection %}Other sections{% else %}Our sections{% endif %}</h2>
+  <div class="section-grid">
+    {% for section in sections %}
+      {% unless section.name == currentSection %}
+        {% assign slug = section.name | slugify %}
+        <a class="{{ slug }}" href="{{ section.url | escape }}">
+          <span class="section-logo">
+            <img src="/assets/{{ slug }}.svg" alt="{{ section.name | escape }}">
+            <span>Ages {{ section.ages | escape }}</span>
+          </span>
+          <span><strong>{{ section.day | escape }}</strong> {{ section.time | escape }}</span>
+        </a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+</section>
