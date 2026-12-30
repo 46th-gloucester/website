@@ -6,5 +6,7 @@ uniform: Red sweatshirt and our group neckerchief
 ---
 <h2>Our youngest Scouts</h2>
 <p>On Thursday evenings we play games, get outdoors and earn our first badges. We call our group of Squirrels a Drey.</p>
-<p>Sometimes we head into town, like the night we walked down to Kings Square to play with the lights at Bright Nights.</p>
+{% unless photos.size == 3 %}
+  <p>Sometimes we head into town, like the night we walked down to Kings Square to play with the lights at Bright Nights.</p>
+{% endunless %}
 <p>At our first sleepover with Beavers, we learnt how to build a shelter, made chocolate chip cakes and watched a film together.</p>
