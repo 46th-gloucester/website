@@ -394,6 +394,14 @@ nav a {
   color: #006c68;
 }
 
+.section-grid a:hover {
+  text-decoration: none;
+}
+
+.section-grid a:hover .section-logo + span {
+  text-decoration: underline;
+}
+
 .section-grid strong {
   display: block;
   font-size: 1.125rem;
