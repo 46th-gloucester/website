@@ -30,6 +30,10 @@ body {
   outline-offset: 3px;
 }
 
+main:focus-visible:has(.hero) {
+  outline: none;
+}
+
 main:focus-visible .hero {
   outline: var(--focus);
   outline-offset: -6px;
@@ -136,7 +140,7 @@ nav a {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2rem, 9vw, 3.2rem);
+  font-size: clamp(2rem, 0.75rem + 6vw, 3.2rem);
   font-weight: 1000;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -198,7 +202,7 @@ nav a {
 }
 
 .home h1 {
-  font-size: clamp(2.9375rem, 12.6vw, 4.125rem);
+  font-size: clamp(2.9375rem, 0.75rem + 9.5vw, 4.125rem);
 }
 
 .home h1 span {
@@ -238,7 +242,7 @@ nav a {
   }
 
   .hero h1 {
-    font-size: clamp(2.4rem, 4.8vw, 5rem);
+    font-size: clamp(2.4rem, 0.75rem + 4vw, 5rem);
   }
 
   .hero p {
@@ -307,7 +311,7 @@ nav a {
   }
 
   .home h1 {
-    font-size: min(7.8vw, 6.125rem);
+    font-size: clamp(2.5rem, 1rem + 6vw, 6.125rem);
   }
 
   .home:not(:has(> picture)) br {
@@ -326,7 +330,7 @@ nav a {
 
   .home:has(> picture) h1 {
     width: fit-content;
-    font-size: clamp(2.5rem, 6.25vw, 6.125rem);
+    font-size: clamp(2.5rem, 0.5rem + 5.5vw, 6.125rem);
   }
 
   .home:has(> picture) .wrap p {
@@ -337,12 +341,6 @@ nav a {
 
   .home:has(> picture) .actions {
     width: min(34vw, 450px);
-  }
-}
-
-@media (47.5rem < width <= 62rem) {
-  .home:has(> picture) h1 {
-    font-size: max(2.5rem, 6vw);
   }
 }
 
