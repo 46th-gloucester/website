@@ -679,11 +679,25 @@ nav a {
   font: 600 1rem/1.5 "Nunito Sans", Arial, sans-serif;
 }
 
+.enquiry input::placeholder {
+  color: #766e85;
+}
+
+.enquiry textarea {
+  resize: vertical;
+}
+
 .enquiry button {
   border: 0;
   font: inherit;
   font-weight: 850;
   cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .enquiry button {
+    border: 1px solid ButtonText;
+  }
 }
 
 .form-section figure {
