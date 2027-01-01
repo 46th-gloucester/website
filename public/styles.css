@@ -604,14 +604,14 @@ nav a {
   }
 }
 
-.booking {
+.form-section {
   margin-top: clamp(40px, 5vw, 80px);
   padding-block: clamp(40px, 5vw, 80px);
   background: var(--purple);
   color: white;
 }
 
-.booking .wrap {
+.form-section .wrap {
   display: grid;
   align-items: start;
   gap: 32px 7%;
@@ -640,7 +640,7 @@ nav a {
   text-decoration: underline;
 }
 
-.booking-fields {
+.form-fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
@@ -648,7 +648,7 @@ nav a {
 }
 
 @container (width >= 27rem) {
-  .booking-fields {
+  .form-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -686,20 +686,20 @@ nav a {
   cursor: pointer;
 }
 
-.booking figure {
+.form-section figure {
   margin-bottom: 28px;
 }
 
-.booking details {
+.form-section details {
   --focus: 3px solid white;
   border-bottom: 1px solid #ffffff66;
 }
 
-.booking details[open] {
+.form-section details[open] {
   padding-bottom: 18px;
 }
 
-.booking summary {
+.form-section summary {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -708,16 +708,16 @@ nav a {
   font-weight: 900;
 }
 
-.booking summary::after {
+.form-section summary::after {
   content: "+" / "";
 }
 
-.booking details[open] summary::after {
+.form-section details[open] summary::after {
   content: "−" / "";
 }
 
 @media (width > 53.125rem) {
-  .booking .wrap {
+  .form-section .wrap {
     grid-template-columns: 1fr 1fr;
   }
 }
