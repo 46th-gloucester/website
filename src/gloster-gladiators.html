@@ -42,10 +42,13 @@ faqs:
     <label for="details">Anything else? <span>(optional)</span></label>
     <small id="hint">You could tell us about the parade route or suggest a few possible dates.</small>
     <textarea id="details" name="Details" maxlength="2000" rows="2" aria-describedby="hint"></textarea>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAHM453jUS29yF8Ld" data-action="band"
+         data-appearance="interaction-only" data-size="compact"></div>
     <button class="button" type="submit">Send booking enquiry</button>
   </form>
   <p role="status" id="enquiry-status" tabindex="-1"></p>
   <p>Email <a href="mailto:{{ links.bandEmail | escape }}">{{ links.bandEmail | escape }}</a></p>
 {% endcapture %}
 {% render "form-section.html", id: "book", form: enquiry, photo: bookingPhoto, faqs: faqs %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script type="module" src="/enquiry.js"></script>
