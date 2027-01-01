@@ -1,7 +1,7 @@
 ---
 layout: layout.html
 title: The Gloster Gladiators
-description: Our Scout marching band first performed at Kingsholm in 1957. Today we lead parades and play at festivals and country fairs across Gloucestershire.
+description: Our Scout marching band first performed at Kingsholm in 1957. Today we lead parades, put on marching displays and play concerts.
 ---
 {% include "hero.html" %}
 <div class="wrap section-details">
@@ -9,7 +9,7 @@ description: Our Scout marching band first performed at Kingsholm in 1957. Today
     <h2>Join the band</h2>
     <p>If you’re a member of 46th Gloucester Scouts and aged 8 or over, you can join the band. We’ll teach you to play an instrument and march in step.</p>
     <p>Try a trumpet, cornet or baritone, pick up a pair of drumsticks or have a go on the glockenspiel.</p>
-    <a href="mailto:{{ links.bandEmail | escape }}">Email the band about joining</a>
+    <a href="mailto:{{ links.bandEmail | escape }}">Contact the band</a>
   </section>
   <section class="meetings shaded">
     <h2>Band practice</h2>
@@ -20,8 +20,45 @@ description: Our Scout marching band first performed at Kingsholm in 1957. Today
     </dl>
   </section>
 </div>
-<section class="wrap feature" id="book">
-  <h2>Book the band</h2>
-  <p>Tell us about your event, when it’s happening and where. We’ll get in touch to discuss availability.</p>
-  <a class="button" href="mailto:{{ links.bandEmail | escape }}">Email the band</a>
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="enquiry">
+      <h2 id="booking-title">Book the band</h2>
+      <p>Tell us about your event. The band will be in touch to discuss dates and availability.</p>
+      <form method="dialog" aria-labelledby="booking-title" hidden>
+        <div class="booking-fields">
+          <label>Your name<input name="Name" autocomplete="name" required pattern=".*\S.*"></label>
+          <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
+          <label>Event name or type<input name="Event" required pattern=".*\S.*" placeholder="e.g. Summer fête"></label>
+          <label>Town or venue<input name="Venue" required pattern=".*\S.*"></label>
+          <label>Event date <span>(if known)</span><input name="Date" type="date"></label>
+          <label>Performance time <span>(optional)</span><input name="Time" placeholder="e.g. 2 to 3pm"></label>
+        </div>
+        <label for="details">Anything else? <span>(optional)</span></label>
+        <small id="hint">You could tell us about the parade route or suggest a few possible dates.</small>
+        <textarea id="details" name="Details" rows="2" aria-describedby="hint"></textarea>
+        <button class="button" aria-describedby="email-help">Open email draft</button>
+        <small id="email-help">Check the details and send the enquiry from your email app.</small>
+      </form>
+      <p>Email <a href="mailto:{{ links.bandEmail | escape }}">{{ links.bandEmail | escape }}</a></p>
+    </div>
+    <div>
+      {% if bookingPhoto %}
+        {% render "captioned-image.html", src: bookingPhoto.src, width: bookingPhoto.width, height: bookingPhoto.height, alt: bookingPhoto.alt, caption: bookingPhoto.caption %}
+      {% endif %}
+      <details>
+        <summary>What events do you play at?</summary>
+        We’ve led St George’s Day parades, played at Bishops Cleeve Street Fair and joined Gloucester’s lantern procession.
+      </details>
+      <details>
+        <summary>Can I enquire before we have a date?</summary>
+        Yes. Leave the date blank and tell us roughly when you’re planning to hold the event.
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        Ask about costs in your enquiry so the band can discuss them with you before you book.
+      </details>
+    </div>
+  </div>
 </section>
+<script src="/band.js" defer></script>
