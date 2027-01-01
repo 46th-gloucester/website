@@ -23,8 +23,6 @@ npm run build
 uv run --locked ruff check
 uv run --locked ruff format --check
 uv run --locked ty check
-uv run --locked playwright install --only-shell chromium
-uv run --locked python -m unittest discover -b -s tests
 uv run --locked pywrangler sync
 npx --no-install wrangler deploy --dry-run --env=""
 node --test tests/*.integration.cjs

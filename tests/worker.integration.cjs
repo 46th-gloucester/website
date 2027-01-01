@@ -18,9 +18,11 @@ test("the website serves static pages and returns 404 for missing pages", async 
   await worker.ready;
   const origin = (await worker.url).origin;
 
-  const home = await fetch(origin + "/");
-  assert.equal(home.status, 200);
-  assert.match(home.headers.get("content-type"), /^text\/html/);
+  for (const path of ["/", "/sections/beavers/"]) {
+    const page = await fetch(origin + path);
+    assert.equal(page.status, 200, path);
+    assert.match(page.headers.get("content-type"), /^text\/html/);
+  }
 
   const missing = await fetch(origin + "/missing-page");
   assert.equal(missing.status, 404);
