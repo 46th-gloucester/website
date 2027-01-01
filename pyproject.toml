@@ -3,7 +3,7 @@ name = "scout-website"
 version = "0.1.0"
 description = "Scout group website"
 requires-python = ">=3.13"
-dependencies = ["fastapi", "pydantic"]
+dependencies = ["fastapi", "pydantic[email]"]
 
 [dependency-groups]
 dev = [
