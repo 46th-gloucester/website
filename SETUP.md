@@ -2,9 +2,10 @@
 
 ## Run locally
 
-Install Node.js 24. From the repository root, run the following commands.
+Install Python 3.13, uv and Node.js 24. From the repository root, run the following commands.
 
 ```sh
+uv sync --locked
 npm ci
 npm run dev
 ```
@@ -15,11 +16,18 @@ Edit pages in [src](src), shared layouts in [src/_includes](src/_includes) and s
 
 ## Tests
 
-Check the Worker configuration with a dry run.
+Run the Worker tests and check the configuration with a dry run.
 
 ```sh
 npm run build
+uv run --locked ruff check
+uv run --locked ruff format --check
+uv run --locked ty check
+uv run --locked playwright install --only-shell chromium
+uv run --locked python -m unittest discover -b -s tests
+uv run --locked pywrangler sync
 npx --no-install wrangler deploy --dry-run --env=""
+node --test tests/*.integration.cjs
 ```
 
 GitHub also checks the pull request title when you open or edit a pull request.

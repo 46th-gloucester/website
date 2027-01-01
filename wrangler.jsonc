@@ -1,6 +1,8 @@
 {
   "name": "scout-website",
   "compatibility_date": "2026-10-11",
+  "main": "src/worker.py",
+  "compatibility_flags": ["python_workers"],
   "workers_dev": true,
   "preview_urls": false,
   "assets": {
