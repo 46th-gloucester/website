@@ -18,6 +18,7 @@ ShortText = Annotated[str, Field(min_length=1, max_length=254, pattern=r"^[^\r\n
 class Booking(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, alias_generator=str.capitalize)
 
+    turnstile: str = Field(alias="cf-turnstile-response", min_length=1, max_length=2048, exclude=True)
     name: ShortText
     email: ShortText = Field(pattern=r"^[^\s@<>,;:\x00-\x1f]+@[^\s@<>,;:\x00-\x1f]+\.[^\s@<>,;:\x00-\x1f]+$")
     event: ShortText
@@ -27,7 +28,7 @@ class Booking(BaseModel):
     details: str = Field(default="", max_length=2000)
 
 
-async def post_to_google(url: str, headers: dict[str, str], body: str) -> dict:
+async def post_for_json(url: str, headers: dict[str, str], body: str) -> dict:
     from js import AbortSignal, fetch  # ty: ignore[import-not-found]
     from pyodide.ffi import JsException, to_js
 
@@ -65,7 +66,7 @@ async def send_booking(env, booking: Booking):
         "\n".join(f"{key}: {value}" for key, value in booking.model_dump(by_alias=True).items() if value)
     )
 
-    token = await post_to_google(
+    token = await post_for_json(
         "https://oauth2.googleapis.com/token",
         {"Content-Type": "application/x-www-form-urlencoded"},
         urlencode(
@@ -79,7 +80,7 @@ async def send_booking(env, booking: Booking):
     )
     if not token.get("access_token"):
         raise HTTPException(503)
-    sent = await post_to_google(
+    sent = await post_for_json(
         "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
         {"Authorization": f"Bearer {token['access_token']}", "Content-Type": "application/json"},
         json.dumps({"raw": base64.urlsafe_b64encode(message.as_bytes()).decode()}),
@@ -107,5 +108,19 @@ async def band(request: Request):
         booking = Booking.model_validate_json(await request.body(), strict=True)
     except ValidationError:
         raise HTTPException(400) from None
+    secret = getattr(env, "TURNSTILE_SECRET", "")
+    if not secret:
+        raise HTTPException(503)
+    verification = await post_for_json(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        {"Content-Type": "application/x-www-form-urlencoded"},
+        urlencode({"secret": secret, "response": booking.turnstile}),
+    )
+    if (
+        verification.get("success") is not True
+        or verification.get("hostname") != request.url.hostname
+        or verification.get("action") != "band"
+    ):
+        raise HTTPException(403)
     await send_booking(env, booking)
     return Response(status_code=204)
