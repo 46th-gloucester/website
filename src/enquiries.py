@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 app = FastAPI(openapi_url=None)
-BAND_EMAIL = json.loads((Path(__file__).parent / "_data/links.json").read_text())["bandEmail"]
+BAND_EMAIL = json.loads((Path(__file__).parent / "_data/emails.json").read_text())["band"]
 ShortText = Annotated[str, Field(min_length=1, max_length=254, pattern=r"^[^\r\n]+$")]
 
 

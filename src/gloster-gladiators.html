@@ -16,7 +16,7 @@ faqs:
     <h2>Join the band</h2>
     <p>If you’re a member of 46th Gloucester Scouts and aged 8 or over, you can join the band. We’ll teach you to play an instrument and march in step.</p>
     <p>Try a trumpet, cornet or baritone, pick up a pair of drumsticks or have a go on the glockenspiel.</p>
-    <a href="mailto:{{ links.bandEmail | escape }}">Contact the band</a>
+    <a href="mailto:{{ emails.band | escape }}">Contact the band</a>
   </section>
   <section class="meetings shaded">
     <h2>Band practice</h2>
@@ -47,7 +47,7 @@ faqs:
     <button class="button" type="submit">Send booking enquiry</button>
   </form>
   <p role="status" id="enquiry-status" tabindex="-1"></p>
-  <p>Email <a href="mailto:{{ links.bandEmail | escape }}">{{ links.bandEmail | escape }}</a></p>
+  <p>Email <a href="mailto:{{ emails.band | escape }}">{{ emails.band | escape }}</a></p>
 {% endcapture %}
 {% render "form-section.html", id: "book", form: enquiry, photo: bookingPhoto, faqs: faqs %}
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

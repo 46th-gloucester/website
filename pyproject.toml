@@ -12,6 +12,7 @@ dev = [
     "workers-runtime-sdk",
     "ruff>=0.17.8",
     "ty>=1.5.0",
+    "playwright>=1.66.1",
 ]
 
 [tool.ruff]
