@@ -1,0 +1,16 @@
+[project]
+name = "scout-website"
+version = "0.1.0"
+description = "Scout group website"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = [
+    "workers-py>=1.17.10",
+    "workers-runtime-sdk",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+line-length = 110
