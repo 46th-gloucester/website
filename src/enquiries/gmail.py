@@ -2,18 +2,14 @@ import base64
 import json
 from email.message import EmailMessage
 from email.policy import SMTP
-from pathlib import Path
 from urllib.parse import urlencode
 
 from fastapi import HTTPException
 
 from . import http
-from .models import Booking
-
-BAND_EMAIL = json.loads((Path(__file__).parent.parent / "_data/emails.json").read_text())["band"]
 
 
-async def send_booking(env, booking: Booking, wait_until):
+async def access_token(env) -> str:
     if not all(
         getattr(env, key, "")
         for key in ("GMAIL_SENDER", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")
@@ -34,31 +30,10 @@ async def send_booking(env, booking: Booking, wait_until):
     )
     if not token.get("access_token"):
         raise HTTPException(503)
-
-    details = "\n".join(
-        f"{key}: {value}" for key, value in booking.model_dump(by_alias=True).items() if value
-    )
-    access = token["access_token"]
-    await send(access, env.GMAIL_SENDER, BAND_EMAIL, booking.email, "Band booking enquiry", details)
-    wait_until(confirm_booking(access, env.GMAIL_SENDER, booking.email))
+    return token["access_token"]
 
 
-async def confirm_booking(access: str, sender: str, visitor: str):
-    try:
-        await send(
-            access,
-            sender,
-            visitor,
-            BAND_EMAIL,
-            "Your band booking enquiry",
-            "Thanks for getting in touch with 46th Gloucester Scout Group. "
-            "We've received your enquiry and the band will be in touch soon.",
-        )
-    except HTTPException:
-        print("Could not confirm delivery of the band booking acknowledgement.")
-
-
-async def send(access: str, sender: str, recipient: str, reply_to: str, subject: str, body: str):
+async def send(access: str, *, sender: str, recipient: str, reply_to: str, subject: str, body: str):
     message = EmailMessage(policy=SMTP)
     message["From"] = sender
     message["To"] = recipient

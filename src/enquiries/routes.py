@@ -3,7 +3,8 @@ from urllib.parse import urlencode
 from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import ValidationError
 
-from . import gmail, http
+from . import http
+from .band import send_booking
 from .models import Booking
 
 app = FastAPI(openapi_url=None)
@@ -42,5 +43,5 @@ async def band(request: Request):
         or verification.get("action") != "band"
     ):
         raise HTTPException(403)
-    await gmail.send_booking(env, booking, app.state.wait_until)
+    await send_booking(env, booking, app.state.wait_until)
     return Response(status_code=204)
