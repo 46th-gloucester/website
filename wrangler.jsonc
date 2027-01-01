@@ -1,13 +1,24 @@
 {
   "name": "scout-website",
   "compatibility_date": "2026-10-11",
+  "main": "worker.js",
   "workers_dev": true,
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "glostergladiatorsscoutband@gmail.com" }
+  ],
+  "ratelimits": [
+    { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
+  ],
   "preview_urls": false,
   "assets": {
     "directory": "./_site"
   },
   "env": {
     "development": {
+      "send_email": [{ "name": "EMAIL" }],
+      "ratelimits": [
+        { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
+      ],
       "build": {
         "command": "npx --no-install eleventy",
         "watch_dir": ["src", "public", "eleventy.config.js"]

@@ -30,22 +30,22 @@ faqs:
 {% capture enquiry %}
   <h2 id="booking-title">Book the band</h2>
   <p>Tell us about your event. The band will be in touch to discuss dates and availability.</p>
-  <form method="dialog" aria-labelledby="booking-title" hidden>
+  <form method="post" action="/api/band" aria-labelledby="booking-title" hidden>
     <div class="form-fields">
-      <label>Your name<input name="Name" autocomplete="name" required pattern=".*\S.*"></label>
-      <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
-      <label>Event name or type<input name="Event" required pattern=".*\S.*" placeholder="e.g. Summer fête"></label>
-      <label>Town or venue<input name="Venue" required pattern=".*\S.*"></label>
+      <label>Your name<input name="Name" maxlength="254" autocomplete="name" required pattern=".*\S.*"></label>
+      <label>Email address<input name="Email" maxlength="254" type="email" pattern=".+@.+\..+" autocomplete="email" required></label>
+      <label>Event name or type<input name="Event" maxlength="254" required pattern=".*\S.*" placeholder="e.g. Summer fête"></label>
+      <label>Town or venue<input name="Venue" maxlength="254" required pattern=".*\S.*"></label>
       <label>Event date <span>(if known)</span><input name="Date" type="date"></label>
-      <label>Performance time <span>(optional)</span><input name="Time" placeholder="e.g. 2 to 3pm"></label>
+      <label>Performance time <span>(optional)</span><input name="Time" maxlength="254" placeholder="e.g. 2 to 3pm"></label>
     </div>
     <label for="details">Anything else? <span>(optional)</span></label>
     <small id="hint">You could tell us about the parade route or suggest a few possible dates.</small>
-    <textarea id="details" name="Details" rows="2" aria-describedby="hint"></textarea>
-    <button class="button" aria-describedby="email-help">Open email draft</button>
-    <small id="email-help">Check the details and send the enquiry from your email app.</small>
+    <textarea id="details" name="Details" maxlength="2000" rows="2" aria-describedby="hint"></textarea>
+    <button class="button" type="submit">Send booking enquiry</button>
   </form>
+  <p role="status" id="enquiry-status" tabindex="-1"></p>
   <p>Email <a href="mailto:{{ links.bandEmail | escape }}">{{ links.bandEmail | escape }}</a></p>
 {% endcapture %}
 {% render "form-section.html", id: "book", form: enquiry, photo: bookingPhoto, faqs: faqs %}
-<script src="/band.js" defer></script>
+<script type="module" src="/enquiry.js"></script>
