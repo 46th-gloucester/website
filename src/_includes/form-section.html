@@ -1,0 +1,18 @@
+<section class="form-section" id="{{ id | escape }}">
+  <div class="wrap">
+    <div class="enquiry">
+      {{ form }}
+    </div>
+    <div>
+      {% if photo %}
+        {% render "captioned-image.html", src: photo.src, width: photo.width, height: photo.height, alt: photo.alt, caption: photo.caption %}
+      {% endif %}
+      {% for faq in faqs %}
+        <details>
+          <summary>{{ faq.question | escape }}</summary>
+          {{ faq.answer | escape }}
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
