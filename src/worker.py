@@ -1,5 +1,6 @@
-from workers import asgi
+from workers import asgi, wait_until
 
-from enquiries import app
+from enquiries.routes import app
 
+app.state.wait_until = wait_until
 Default = asgi.entrypoint(app)
