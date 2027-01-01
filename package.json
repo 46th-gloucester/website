@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "dev": "wrangler dev --local --env development"
+    "dev": "uv run pywrangler dev --local --env development"
   },
   "devDependencies": {
     "@11ty/eleventy": "3.2.0",

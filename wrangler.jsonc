@@ -1,13 +1,22 @@
 {
   "name": "scout-website",
   "compatibility_date": "2026-10-11",
+  "main": "src/worker.py",
+  "compatibility_flags": ["python_workers"],
+  "rules": [{ "type": "Data", "globs": ["_data/emails.json"], "fallthrough": true }],
   "workers_dev": true,
+  "ratelimits": [
+    { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
+  ],
   "preview_urls": false,
   "assets": {
     "directory": "./_site"
   },
   "env": {
     "development": {
+      "ratelimits": [
+        { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
+      ],
       "build": {
         "command": "npx --no-install eleventy",
         "watch_dir": ["src", "public", "eleventy.config.js"]
