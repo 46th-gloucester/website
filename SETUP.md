@@ -39,7 +39,7 @@ Create a Managed Turnstile widget restricted to the website hostname. Store its 
 
 Enable the Gmail API for a website-specific internal OAuth client. Authorise a group-owned mailbox for [offline access](https://developers.google.com/identity/protocols/oauth2/web-server#offline) with only the `https://www.googleapis.com/auth/gmail.send` scope.
 
-Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` and `GMAIL_SENDER` as website Worker secrets. Use the mailbox address or a [verified sending alias](https://support.google.com/groups/answer/10309372). The band recipient is configured in [links.json](src/_data/links.json).
+Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` and `GMAIL_SENDER` as website Worker secrets. Use the mailbox address or a [verified sending alias](https://support.google.com/groups/answer/10309372). The band recipient is configured in [emails.json](src/_data/emails.json).
 
 ## Production
 
