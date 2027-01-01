@@ -2,9 +2,10 @@
 
 ## Run locally
 
-Install Node.js 24. From the repository root, run the following commands.
+Install Python 3.13, uv and Node.js 24. From the repository root, run the following commands.
 
 ```sh
+uv sync --locked
 npm ci
 npm run dev
 ```
@@ -19,17 +20,24 @@ Run the Worker tests and check the configuration with a dry run.
 
 ```sh
 npm run build
-node --test
+uv run --locked ruff check
+uv run --locked ruff format --check
+uv run --locked ty check
+uv run --locked python -m unittest discover -b -s tests
+uv run --locked pywrangler sync
 npx --no-install wrangler deploy --dry-run --env=""
+node --test tests/*.integration.cjs
 ```
 
 GitHub also checks the pull request title when you open or edit a pull request.
 
 ## Enquiries
 
-Wrangler simulates email locally. Use sample details only. Inspect captured messages in the local dashboard.
+Use synthetic enquiries locally. Tests simulate Gmail. Without credentials, the Worker returns an error and sends nothing.
 
-Before enabling live enquiries, onboard `mail.46thgloucester.org.uk` for [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/) and verify the band inbox as a destination. Keep the delivery restriction in `wrangler.jsonc` in sync with `bandEmail` in `src/_data/links.json`.
+Enable the Gmail API for a website-specific internal OAuth client. Authorise a group-owned mailbox for [offline access](https://developers.google.com/identity/protocols/oauth2/web-server#offline) with only the `https://www.googleapis.com/auth/gmail.send` scope.
+
+Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` and `GMAIL_SENDER` as website Worker secrets. Use the mailbox address or a [verified sending alias](https://support.google.com/groups/answer/10309372). The band recipient is configured in [links.json](src/_data/links.json).
 
 ## Production
 

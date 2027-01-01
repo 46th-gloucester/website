@@ -1,3 +1,8 @@
+.venv/
+.venv-workers/
+__pycache__/
+python_modules/
+.ruff_cache/
 .local/
 .wrangler/
 _site/

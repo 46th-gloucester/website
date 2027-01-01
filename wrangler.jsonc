@@ -1,11 +1,10 @@
 {
   "name": "scout-website",
   "compatibility_date": "2026-10-11",
-  "main": "worker.js",
+  "main": "src/worker.py",
+  "compatibility_flags": ["python_workers"],
+  "rules": [{ "type": "Data", "globs": ["_data/links.json"], "fallthrough": true }],
   "workers_dev": true,
-  "send_email": [
-    { "name": "EMAIL", "destination_address": "glostergladiatorsscoutband@gmail.com" }
-  ],
   "ratelimits": [
     { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
   ],
@@ -15,7 +14,6 @@
   },
   "env": {
     "development": {
-      "send_email": [{ "name": "EMAIL" }],
       "ratelimits": [
         { "name": "ENQUIRIES", "namespace_id": "4601", "simple": { "limit": 3, "period": 60 } }
       ],

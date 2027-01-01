@@ -22,9 +22,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
-      - run: npm run build
-      - run: node --test
+      - uses: 46th-gloucester/.github/actions/setup-python@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
+      - uses: 46th-gloucester/.github/actions/check-python@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
+      - uses: 46th-gloucester/.github/actions/build-worker@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
+      - run: uv run --locked python -m unittest discover -b -s tests
       - run: npx --no-install wrangler deploy --dry-run
+      - run: node --test tests/*.integration.cjs
 
   deploy:
     name: Deploy to Cloudflare
@@ -40,7 +43,8 @@ jobs:
       - uses: 46th-gloucester/.github/actions/setup-node@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         with:
           cache: false
-      - run: npm run build
+      - uses: 46th-gloucester/.github/actions/setup-python@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
+      - uses: 46th-gloucester/.github/actions/build-worker@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
       - name: Publish only the current main commit
         uses: 46th-gloucester/.github/actions/deploy-cloudflare@c9d22abbe1df0e7f30443ea2d4c0edc308d8ac7c # v1.0.0
         env:
