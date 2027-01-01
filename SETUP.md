@@ -33,7 +33,9 @@ GitHub also checks the pull request title when you open or edit a pull request.
 
 ## Enquiries
 
-Use synthetic enquiries locally. Tests simulate Gmail. Without credentials, the Worker returns an error and sends nothing.
+Use synthetic enquiries locally. Tests simulate Turnstile and Gmail. Without credentials, the Worker returns an error and sends nothing.
+
+Create a Managed Turnstile widget restricted to the website hostname. Store its secret as `TURNSTILE_SECRET` on the website Worker.
 
 Enable the Gmail API for a website-specific internal OAuth client. Authorise a group-owned mailbox for [offline access](https://developers.google.com/identity/protocols/oauth2/web-server#offline) with only the `https://www.googleapis.com/auth/gmail.send` scope.
 
