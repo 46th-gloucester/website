@@ -41,6 +41,8 @@ Enable the Gmail API for a website-specific internal OAuth client. Authorise a g
 
 Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` and `GMAIL_SENDER` as website Worker secrets. Use the mailbox address or a [verified sending alias](https://support.google.com/groups/answer/10309372). The band recipient is configured in [emails.json](src/_data/emails.json).
 
+After Gmail accepts the enquiry, the Worker sends the visitor a confirmation without their submitted details. Replies go to the band. A failed confirmation does not resend the enquiry.
+
 ## Production
 
 Restrict the GitHub `production` environment to the `main` branch.

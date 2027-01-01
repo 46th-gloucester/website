@@ -22,28 +22,26 @@ form.onsubmit = async (event) => {
       signal: AbortSignal.timeout(40000),
     });
   } catch {
-    status.textContent = "We couldn’t confirm your enquiry was sent. Check your connection or email us directly.";
-    return;
-  } finally {
-    button.disabled = false;
-    if (response?.status !== 204) window.turnstile?.reset();
+    response = null;
   }
 
-  if (response.status === 204) {
+  if (response?.status === 204) {
     status.textContent = "Thank you. Your enquiry has been sent.";
     form.hidden = true;
     status.focus();
     return;
   }
 
-  if (response.status === 403) {
+  button.disabled = false;
+  window.turnstile?.reset();
+  if (response?.status === 403) {
     status.textContent = "The security check failed. Please try again or email us directly.";
-  } else if (response.status === 429) {
+  } else if (response?.status === 429) {
     status.textContent = "Please wait a minute before trying again.";
-  } else if (response.status === 400) {
+  } else if (response?.status === 400) {
     status.textContent = "Check your email address and event details and try again.";
   } else {
-    status.textContent = "We couldn’t send your enquiry. Try again later or email us directly.";
+    status.textContent = "We couldn’t confirm your enquiry was sent. Check your connection or email us directly.";
   }
 };
 form.hidden = false;

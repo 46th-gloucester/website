@@ -33,7 +33,7 @@ faqs:
   <form method="post" action="/api/band" aria-labelledby="booking-title" hidden>
     <div class="form-fields">
       <label>Your name<input name="Name" maxlength="254" autocomplete="name" required pattern=".*\S.*"></label>
-      <label>Email address<input name="Email" maxlength="254" type="email" pattern=".+@.+\..+" autocomplete="email" required></label>
+      <label>Email address<input name="Email" maxlength="254" type="email" pattern="[^.@]+(?:\.[^.@]+)*@.+\..+" autocomplete="email" required></label>
       <label>Event name or type<input name="Event" maxlength="254" required pattern=".*\S.*" placeholder="e.g. Summer fête"></label>
       <label>Town or venue<input name="Venue" maxlength="254" required pattern=".*\S.*"></label>
       <label>Event date <span>(if known)</span><input name="Date" type="date"></label>
