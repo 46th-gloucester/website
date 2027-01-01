@@ -11,27 +11,27 @@
     "ages": "6 to 8",
     "day": "Thursdays",
     "time": "6 to 7:15pm",
-    "url": "https://46thgloucesterscoutgroup.org.uk/sections/beavers/"
+    "url": "/sections/beavers/"
   },
   {
     "name": "Cubs",
     "ages": "8 to 10½",
     "day": "Wednesdays",
     "time": "6 to 7:30pm",
-    "url": "https://46thgloucesterscoutgroup.org.uk/sections/cubs/"
+    "url": "/sections/cubs/"
   },
   {
     "name": "Scouts",
     "ages": "10½ to 14",
     "day": "Fridays",
     "time": "6:30 to 8pm",
-    "url": "https://46thgloucesterscoutgroup.org.uk/sections/scouts/"
+    "url": "/sections/scouts/"
   },
   {
     "name": "Explorers",
     "ages": "14 to 18",
     "day": "Thursdays",
     "time": "7:30 to 9pm",
-    "url": "https://46thgloucesterscoutgroup.org.uk/sections/explorers/"
+    "url": "/sections/explorers/"
   }
 ]
