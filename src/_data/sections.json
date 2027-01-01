@@ -4,6 +4,7 @@
     "ages": "4 to 6",
     "day": "Thursdays",
     "time": "5 to 6:15pm",
+    "uniform": "Red sweatshirt",
     "url": "/sections/squirrels/"
   },
   {
@@ -11,6 +12,7 @@
     "ages": "6 to 8",
     "day": "Thursdays",
     "time": "6 to 7:15pm",
+    "uniform": "Turquoise sweatshirt",
     "url": "/sections/beavers/"
   },
   {
@@ -18,6 +20,7 @@
     "ages": "8 to 10½",
     "day": "Wednesdays",
     "time": "6 to 7:30pm",
+    "uniform": "Green sweatshirt",
     "url": "/sections/cubs/"
   },
   {
@@ -25,6 +28,7 @@
     "ages": "10½ to 14",
     "day": "Fridays",
     "time": "6:30 to 8pm",
+    "uniform": "Teal shirt",
     "url": "/sections/scouts/"
   },
   {
@@ -32,6 +36,7 @@
     "ages": "14 to 18",
     "day": "Thursdays",
     "time": "7:30 to 9pm",
+    "uniform": "Beige shirt",
     "url": "/sections/explorers/"
   }
 ]
