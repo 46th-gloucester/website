@@ -702,14 +702,17 @@ nav a {
 .form-section summary {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding-block: 18px;
+  align-items: center;
+  gap: 12px;
+  padding-block: 17px;
   cursor: pointer;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   font-weight: 900;
 }
 
 .form-section summary::after {
   content: "+" / "";
+  font: 1.75rem/1 "Nunito Sans", Arial, sans-serif;
 }
 
 .form-section details[open] summary::after {
