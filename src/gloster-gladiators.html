@@ -1,0 +1,54 @@
+---
+layout: layout.html
+title: The Gloster Gladiators
+description: Our Scout marching band first performed at Kingsholm in 1957. Today we lead parades, put on marching displays and play concerts.
+faqs:
+  - question: What events do you play at?
+    answer: We’ve led St George’s Day parades, played at Bishops Cleeve Street Fair and joined Gloucester’s lantern procession.
+  - question: Can I enquire before we have a date?
+    answer: Yes. Leave the date blank and tell us roughly when you’re planning to hold the event.
+  - question: How much does it cost?
+    answer: Ask about costs in your enquiry so the band can discuss them with you before you book.
+---
+{% include "hero.html" %}
+<div class="wrap section-details">
+  <section>
+    <h2>Join the band</h2>
+    <p>If you’re a member of 46th Gloucester Scouts and aged 8 or over, you can join the band. We’ll teach you to play an instrument and march in step.</p>
+    <p>Try a trumpet, cornet or baritone, pick up a pair of drumsticks or have a go on the glockenspiel.</p>
+    <a href="mailto:{{ emails.band | escape }}">Contact the band</a>
+  </section>
+  <section class="meetings shaded">
+    <h2>Band practice</h2>
+    <dl>
+      <dt>When</dt><dd>Tuesdays, 6:30 to 8pm</dd>
+      <dt>Who</dt><dd>Group members aged 8 and over</dd>
+      <dt>Subs</dt><dd>£5 a month</dd>
+    </dl>
+  </section>
+</div>
+{% capture enquiry %}
+  <h2 id="booking-title">Book the band</h2>
+  <p>Tell us about your event. The band will be in touch to discuss dates and availability.</p>
+  <form method="post" action="/api/band" aria-labelledby="booking-title" hidden>
+    <div class="form-fields">
+      <label>Your name<input name="Name" maxlength="254" autocomplete="name" required pattern=".*\S.*"></label>
+      <label>Email address<input name="Email" maxlength="254" type="email" pattern="[^.@]+(?:\.[^.@]+)*@.+\..+" autocomplete="email" required></label>
+      <label>Event name or type<input name="Event" maxlength="254" required pattern=".*\S.*" placeholder="e.g. Summer fête"></label>
+      <label>Town or venue<input name="Venue" maxlength="254" required pattern=".*\S.*"></label>
+      <label>Event date <span>(if known)</span><input name="Date" type="date"></label>
+      <label>Performance time <span>(optional)</span><input name="Time" maxlength="254" placeholder="e.g. 2 to 3pm"></label>
+    </div>
+    <label for="details">Anything else? <span>(optional)</span></label>
+    <small id="hint">You could tell us about the parade route or suggest a few possible dates.</small>
+    <textarea id="details" name="Details" maxlength="2000" rows="2" aria-describedby="hint"></textarea>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAHM453jUS29yF8Ld" data-action="band"
+         data-appearance="interaction-only" data-size="compact"></div>
+    <button class="button" type="submit">Send booking enquiry</button>
+  </form>
+  <p role="status" id="enquiry-status" tabindex="-1"></p>
+  <p>Email <a href="mailto:{{ emails.band | escape }}">{{ emails.band | escape }}</a></p>
+{% endcapture %}
+{% render "form-section.html", id: "book", form: enquiry, photo: bookingPhoto, faqs: faqs %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script type="module" src="/enquiry.js"></script>
